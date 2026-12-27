@@ -1,7 +1,16 @@
 /* =========================================================
-   INVITACIÓN WEB – estilos
-   Ajusta los colores aquí arriba si quieres cambiar la paleta.
+   INVITACIÓN WEB – estilos (versión limpia con todos los ajustes)
    ========================================================= */
+
+/* ---------- Tipografía Disney (archivo local: fonts/disney.ttf) ---------- */
+@font-face {
+  font-family: "Disney";
+  src: url("../fonts/disney.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --celeste: #b8d4f6;
   --celeste-2: #cfe1fa;
@@ -64,6 +73,7 @@ section { position: relative; z-index: 1; }
    ========================================================= */
 .hero { padding-top: 2.5rem; text-align: center; }
 
+/* Globos de las esquinas: se difuminan hacia el centro para no verse cortados */
 .globos { position: absolute; top: 0; width: 56%; z-index: 0; animation: flotar 6s ease-in-out infinite; }
 .globos-izq {
   left: 0;
@@ -74,6 +84,10 @@ section { position: relative; z-index: 1; }
   right: 0; animation-delay: -3s;
   -webkit-mask-image: linear-gradient(to left, #000 55%, transparent 100%);
           mask-image: linear-gradient(to left, #000 55%, transparent 100%);
+}
+@keyframes flotar {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(10px); }
 }
 
 .portada { position: relative; z-index: 1; width: 82%; margin: 3.5rem auto 0; }
@@ -101,14 +115,16 @@ section { position: relative; z-index: 1; }
   letter-spacing: .03em;
   animation: latido 2s ease-in-out infinite;
 }
-@keyframes latido { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes latido { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
 
+/* Nombre: caja más alta para que el degradado no recorte las puntas de las letras */
 .nombre {
-  margin: 1rem 0 0;
+  margin: .3rem 0 0;
+  padding: .3em .2em .15em;
   font-family: "Great Vibes", "Kaushan Script", cursive;
   font-weight: 400;
   font-size: clamp(2.6rem, 14vw, 3.6rem);
-  line-height: 1.1;
+  line-height: 1.4;
   background: linear-gradient(180deg, #f9e29a, #d9962a 55%, #f1c85c);
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent; color: transparent;
@@ -118,25 +134,30 @@ section { position: relative; z-index: 1; }
 /* =========================================================
    2. FOTO CON OREJAS
    ========================================================= */
-.foto { margin-top: 1.5rem; }
+.foto { margin-top: -2.5rem; }           /* sube la foto hacia el nombre */
 .foto-wrap {
   position: relative;
-  width: 80%; margin: 0 auto;
+  width: 88%; margin: 0 auto;            /* tamaño del conjunto orejas + foto */
   aspect-ratio: 1 / .95;
 }
 .foto-orejas { position: absolute; top: 0; left: 0; width: 100%; animation: respirar 5s ease-in-out infinite; }
-@keyframes respirar { 0%,100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+@keyframes respirar { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
 
 .foto-circulo {
   position: absolute; bottom: 0; left: 19%;
   width: 62%; aspect-ratio: 1;
   border-radius: 50%;
   overflow: hidden;
-  border: 4px solid #fff;
+  border: 0;                             /* sin aro blanco (pon 2px solid #fff si lo quieres) */
   box-shadow: 0 6px 18px rgba(10, 42, 156, .3);
   background: #dbe8fb;
 }
-.foto-circulo img { width: 100%; height: 100%; object-fit: cover; }
+.foto-circulo img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center center;        /* mueve el encuadre: center 30% sube la cara */
+  transform: scale(1.12);                /* zoom para tapar bordes blancos de la foto */
+}
 
 /* =========================================================
    3. PERGAMINO
@@ -159,7 +180,7 @@ section { position: relative; z-index: 1; }
 .banderin { position: absolute; top: -3%; width: 22%; z-index: 2; animation: ondear 4s ease-in-out infinite; transform-origin: top center; }
 .banderin-izq { left: 1%; }
 .banderin-der { right: 1%; animation-delay: -2s; }
-@keyframes ondear { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes ondear { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
 
 .globos-dorados { position: absolute; width: 22%; animation: flotar 5s ease-in-out infinite; }
 .gd-izq { left: 0; bottom: 2%; }
@@ -171,13 +192,10 @@ section { position: relative; z-index: 1; }
 .fecha { margin-top: 1.8rem; text-align: center; color: var(--azul-oscuro); }
 
 .fecha-fila {
-  display: flex; align-items: flex-end; justify-content: center; gap: 1.6rem;
-}
-.fecha-fila {
   display: flex; align-items: center; justify-content: center; gap: 1.1rem;
 }
 .fecha-dia-semana, .fecha-mes {
-  font-family: "Google Sans Flex", sans-serif;
+  font-family: "Google Sans Flex", "Montserrat", sans-serif;
   font-weight: 600;
   font-size: .85rem;
   text-transform: uppercase;
@@ -187,7 +205,7 @@ section { position: relative; z-index: 1; }
   border-bottom: 2px solid var(--azul-oscuro);
 }
 .fecha-numero {
-  font-family: "Google Sans Flex", sans-serif;
+  font-family: "Google Sans Flex", "Montserrat", sans-serif;
   font-weight: 700;
   font-size: 3.4rem; line-height: 1;
   color: var(--azul);
@@ -216,6 +234,7 @@ section { position: relative; z-index: 1; }
 .pj-globos-izq, .pj-globos-der { position: absolute; width: 24%; }
 .pj-globos-izq { left: 0; bottom: 4%; }
 .pj-globos-der { right: 0; top: 8%; }
+
 /* =========================================================
    6. TARJETAS EN ARCO
    ========================================================= */
@@ -230,9 +249,12 @@ section { position: relative; z-index: 1; }
   box-shadow: 0 6px 18px rgba(10, 42, 156, .25);
 }
 .arco-icono { width: 4.2rem; margin: 0 auto .5rem; }
+
+/* Solo los títulos usan la fuente Disney */
 .arco h2 {
-  font-family: "Kaushan Script", cursive; font-weight: 400;
-  font-size: 1.8rem; line-height: 1.1;
+  font-family: "Disney", "Kaushan Script", cursive;
+  font-weight: 400;
+  font-size: 2.2rem; line-height: 1.1;
   transform: rotate(-8deg);
   margin: .3rem 0 .8rem;
 }
