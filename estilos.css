@@ -1,0 +1,280 @@
+/* =========================================================
+   INVITACIÓN WEB – estilos
+   Ajusta los colores aquí arriba si quieres cambiar la paleta.
+   ========================================================= */
+:root {
+  --celeste: #b8d4f6;
+  --celeste-2: #cfe1fa;
+  --azul: #0b35d6;
+  --azul-oscuro: #0a2a9c;
+  --oro: #e0a526;
+  --oro-claro: #f7d774;
+  --naranja: #f5a300;
+  --texto-pergamino: #8a7650;
+  --ancho: 480px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: "Quicksand", system-ui, sans-serif;
+  background: linear-gradient(160deg, #7ea6e0, #3d62b8);
+  color: var(--azul-oscuro);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+/* ---------- Contenedor principal (formato celular) ---------- */
+.invitacion {
+  position: relative;
+  max-width: var(--ancho);
+  margin: 0 auto;
+  min-height: 100vh;
+  padding-bottom: 3rem;
+  overflow: hidden;
+  background: var(--celeste) url("../img/fondo.jpg") center top / cover repeat-y;
+  box-shadow: 0 0 40px rgba(0, 0, 0, .35);
+}
+
+/* ---------- Estrellitas ---------- */
+.estrellas { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.estrella {
+  position: absolute;
+  background: var(--azul);
+  clip-path: polygon(50% 0, 62% 36%, 100% 38%, 70% 60%, 80% 100%, 50% 76%, 20% 100%, 30% 60%, 0 38%, 38% 36%);
+  animation: titilar 3s ease-in-out infinite;
+}
+.estrella.dorada { background: var(--oro); }
+@keyframes titilar {
+  0%, 100% { opacity: .35; transform: scale(.8) rotate(0deg); }
+  50%      { opacity: 1;   transform: scale(1.15) rotate(12deg); }
+}
+
+section { position: relative; z-index: 1; }
+
+/* ---------- Animación de entrada al hacer scroll ---------- */
+.reveal { opacity: 0; transform: translateY(40px) scale(.97); transition: opacity .9s ease, transform .9s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* =========================================================
+   1. PORTADA
+   ========================================================= */
+.hero { padding-top: 2.5rem; text-align: center; }
+
+.globos { position: absolute; top: 0; width: 56%; z-index: 0; animation: flotar 6s ease-in-out infinite; }
+.globos-izq {
+  left: 0;
+  -webkit-mask-image: linear-gradient(to right, #000 55%, transparent 100%);
+          mask-image: linear-gradient(to right, #000 55%, transparent 100%);
+}
+.globos-der {
+  right: 0; animation-delay: -3s;
+  -webkit-mask-image: linear-gradient(to left, #000 55%, transparent 100%);
+          mask-image: linear-gradient(to left, #000 55%, transparent 100%);
+}
+
+.portada { position: relative; z-index: 1; width: 82%; margin: 3.5rem auto 0; }
+
+.cinta {
+  position: relative; z-index: 2;
+  width: 82%; margin: -2.2rem auto 0;
+}
+.cinta span {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  font-family: "Kaushan Script", cursive;
+  font-size: 1.35rem;
+  color: #7a5a12;
+  padding-bottom: .9rem;
+}
+
+.reproducir {
+  position: relative; z-index: 3;
+  margin: .6rem auto 0;
+  display: block;
+  border: 0; background: none; cursor: pointer;
+  font: italic 500 .72rem "Quicksand", sans-serif;
+  color: #5d6f8f;
+  letter-spacing: .03em;
+  animation: latido 2s ease-in-out infinite;
+}
+@keyframes latido { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+
+.nombre {
+  margin: 1rem 0 0;
+  font-family: "Great Vibes", "Kaushan Script", cursive;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 14vw, 3.6rem);
+  line-height: 1.1;
+  background: linear-gradient(180deg, #f9e29a, #d9962a 55%, #f1c85c);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  filter: drop-shadow(0 2px 1px rgba(122, 90, 18, .35));
+}
+
+/* =========================================================
+   2. FOTO CON OREJAS
+   ========================================================= */
+.foto { margin-top: 1.5rem; }
+.foto-wrap {
+  position: relative;
+  width: 80%; margin: 0 auto;
+  aspect-ratio: 1 / .95;
+}
+.foto-orejas { position: absolute; top: 0; left: 0; width: 100%; animation: respirar 5s ease-in-out infinite; }
+@keyframes respirar { 0%,100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+
+.foto-circulo {
+  position: absolute; bottom: 0; left: 19%;
+  width: 62%; aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #fff;
+  box-shadow: 0 6px 18px rgba(10, 42, 156, .3);
+  background: #dbe8fb;
+}
+.foto-circulo img { width: 100%; height: 100%; object-fit: cover; }
+
+/* =========================================================
+   3. PERGAMINO
+   ========================================================= */
+.pergamino-sec { margin-top: 1.2rem; padding: 0 4%; }
+
+.pergamino { position: relative; width: 78%; margin: 0 auto; }
+.pergamino img { width: 100%; }
+.pergamino p {
+  position: absolute;
+  inset: 20% 17% 17%;
+  display: grid; place-items: center;
+  text-align: center;
+  font-size: clamp(.78rem, 3.6vw, .95rem);
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--texto-pergamino);
+}
+
+.banderin { position: absolute; top: -3%; width: 22%; z-index: 2; animation: ondear 4s ease-in-out infinite; transform-origin: top center; }
+.banderin-izq { left: 1%; }
+.banderin-der { right: 1%; animation-delay: -2s; }
+@keyframes ondear { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+
+.globos-dorados { position: absolute; width: 22%; animation: flotar 5s ease-in-out infinite; }
+.gd-izq { left: 0; bottom: 2%; }
+.gd-der { right: 0; bottom: -4%; animation-delay: -2.5s; }
+
+/* =========================================================
+   4. FECHA + CUENTA REGRESIVA
+   ========================================================= */
+.fecha { margin-top: 1.8rem; text-align: center; color: var(--azul-oscuro); }
+
+.fecha-fila {
+  display: flex; align-items: flex-end; justify-content: center; gap: 1.6rem;
+}
+.fecha-dia-semana, .fecha-mes {
+  font-family: "Kaushan Script", cursive;
+  font-size: 1.05rem;
+  padding-bottom: .5rem;
+}
+.fecha-numero {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  font-size: 3rem; line-height: 1;
+  color: var(--azul);
+  position: relative;
+}
+.fecha-numero::before, .fecha-numero::after {
+  content: ""; position: absolute; top: 50%; width: 1.1rem; height: 2px; background: var(--azul-oscuro); opacity: .55;
+}
+.fecha-numero::before { left: -1.4rem; }
+.fecha-numero::after  { right: -1.4rem; }
+
+.fecha-hora { margin-top: .4rem; font-family: "Kaushan Script", cursive; font-size: 1.15rem; }
+
+.cuanto-falta { margin-top: 1.2rem; font-family: "Kaushan Script", cursive; font-size: .95rem; color: #6f84a8; }
+
+.cuenta {
+  margin-top: .2rem;
+  display: flex; align-items: flex-start; justify-content: center; gap: .15rem;
+  font-family: "Playfair Display", serif;
+  color: #0e2f6b;
+}
+.cuenta div { display: flex; flex-direction: column; align-items: center; min-width: 3.4rem; }
+.cuenta b { font-size: 2.2rem; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.cuenta i { font-style: normal; font-size: 2.1rem; line-height: 1.1; }
+.cuenta small { font: 500 .55rem "Quicksand", sans-serif; text-transform: lowercase; letter-spacing: .05em; color: #6f84a8; }
+
+/* =========================================================
+   5. PERSONAJE CENTRAL
+   ========================================================= */
+.personaje { margin-top: 1.8rem; padding: 0 6%; display: flex; justify-content: center; align-items: center; }
+.personaje-img { width: 58%; animation: flotar 5s ease-in-out infinite; }
+.pj-globos-izq, .pj-globos-der { position: relative; width: 20%; }
+.pj-globos-izq { margin-right: -2%; align-self: flex-end; }
+.pj-globos-der { margin-left: -2%; align-self: flex-start; margin-top: 2rem; }
+
+/* =========================================================
+   6. TARJETAS EN ARCO
+   ========================================================= */
+.tarjetas { position: relative; margin-top: 2rem; padding: 0 5% 12rem; }
+
+.arco {
+  width: 58%;
+  border-radius: 999px 999px 0 0;
+  text-align: center;
+  color: #fff;
+  padding: 1.8rem 1.1rem 2.6rem;
+  box-shadow: 0 6px 18px rgba(10, 42, 156, .25);
+}
+.arco-icono { width: 4.2rem; margin: 0 auto .5rem; }
+.arco h2 {
+  font-family: "Kaushan Script", cursive; font-weight: 400;
+  font-size: 1.8rem; line-height: 1.1;
+  transform: rotate(-8deg);
+  margin: .3rem 0 .8rem;
+}
+.arco p { font-size: .8rem; font-weight: 600; line-height: 1.4; }
+
+.arco-azul { background: var(--azul); position: relative; z-index: 1; padding-bottom: 3.4rem; }
+.arco-naranja {
+  background: var(--naranja);
+  margin: -7.5rem 0 0 auto;
+  position: relative; z-index: 2;
+  padding-top: 2.4rem;
+}
+.arco-naranja .no-faltes { margin-top: 1.1rem; font-family: "Kaushan Script", cursive; font-size: 1.15rem; transform: rotate(-8deg); }
+
+.btn {
+  display: inline-block; margin-top: .9rem;
+  padding: .45rem 1.1rem;
+  border-radius: 999px;
+  font: 700 .72rem "Quicksand", sans-serif;
+  letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
+  transition: transform .2s ease, box-shadow .2s ease;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .25);
+}
+.btn:active { transform: scale(.94); }
+.btn-oro  { background: linear-gradient(180deg, #ffd45c, #e5a000); color: #fff; }
+.btn-azul { background: #dbe8ff; color: var(--azul); }
+
+.personaje-esquina { position: absolute; left: 0; bottom: 1rem; width: 52%; z-index: 3; animation: flotar 6s ease-in-out infinite; }
+
+/* ---------- Botón flotante de música ---------- */
+.musica-flotante {
+  position: fixed; right: max(12px, calc(50% - var(--ancho) / 2 + 12px)); bottom: 16px; z-index: 50;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 2px solid #fff; background: var(--azul); color: #fff;
+  font-size: 1.3rem; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .35);
+  animation: giro 4s linear infinite;
+}
+.musica-flotante[hidden] { display: none; }
+.musica-flotante.pausada { animation: none; opacity: .75; text-decoration: line-through; }
+@keyframes giro { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
