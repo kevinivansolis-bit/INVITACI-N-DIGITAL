@@ -125,7 +125,7 @@ section { position: relative; z-index: 1; }
 /* =========================================================
    2. FOTO CON OREJAS
    ========================================================= */
-.foto { margin-top: 1.5rem; }
+.foto { margin-top: 2.5rem; }
 .foto-wrap {
   position: relative;
   width: 80%; margin: 0 auto;
@@ -139,7 +139,7 @@ section { position: relative; z-index: 1; }
   width: 62%; aspect-ratio: 1;
   border-radius: 50%;
   overflow: hidden;
-  border: 4px solid #fff;
+  border: 0 solid #fff;
   box-shadow: 0 6px 18px rgba(10, 42, 156, .3);
   background: #dbe8fb;
 }
