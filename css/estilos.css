@@ -187,7 +187,8 @@ section { position: relative; z-index: 1; }
   border-bottom: 2px solid var(--azul-oscuro);
 }
 .fecha-numero {
-  font-family: "Playfair Display", serif;
+  .fecha-numero {
+  font-family: "Google Sans Flex", sans-serif;
   font-weight: 700;
   font-size: 3.4rem; line-height: 1;
   color: var(--azul);
