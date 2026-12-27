@@ -20,6 +20,12 @@
   --texto-pergamino: #8a7650;
   --ancho: 480px;
 }
+/* ===== AJUSTE DEL NOMBRE ===== */
+.nombre {
+  line-height: 1.4;
+  padding: .3em .2em .15em;
+  margin-top: .3rem;
+}
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
